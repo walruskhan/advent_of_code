@@ -1,22 +1,22 @@
 package part01
 
 import (
+	"bufio"
 	"context"
 	"fmt"
-	"os"
-	"strings"
-	"unicode/utf8"
+	"io"
 )
 
-func Run(ctx context.Context, inputPath string) error {
-	inputBytes, err := os.ReadFile(inputPath)
-	if err != nil {
-		return fmt.Errorf("Failed to read %s", inputPath)
+func Run(ctx context.Context, reader io.Reader) error {
+	scanner := bufio.NewScanner(reader)
+	for scanner.Scan() {
+		line := scanner.Text()
+		fmt.Printf("Read: '%s'", line)
 	}
-	var input = string(inputBytes)
-	var charCount = utf8.RuneCountInString(input)
-	var lineCount = strings.Count(input, "\n") + 1
-	fmt.Printf("Read %d chars and %d lines\n", charCount, lineCount)
+
+	if err := scanner.Err(); err != nil {
+		return err
+	}
 
 	return nil
 }
