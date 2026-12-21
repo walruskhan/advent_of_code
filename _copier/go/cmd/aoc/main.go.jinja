@@ -1,0 +1,52 @@
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/walruskhan/advent_of_code/[[year]]/day[[day]]/part01"
+)
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Fprintf(os.Stderr, "usage: aoc -p 1 -f input.txt")
+		os.Exit(2)
+	}
+
+	var part = flag.Int("p", 1, "What part of problem to run?")
+	var inputPath = flag.String("f", "example01.txt", "Input data")
+
+	flag.Parse()
+
+	if part == nil {
+		fmt.Fprintf(os.Stderr, "Invalid part flag, use an integer like 1, 2... n")
+	}
+
+	if inputPath == nil {
+		fmt.Fprintf(os.Stderr, "Invalid input path, use a valid filepath")
+	}
+
+	var ctx, stop = signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	if err := run(ctx, *part, *inputPath); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+	}
+
+}
+
+func run(ctx context.Context, part int, inputPath string) error {
+	switch part {
+	case 1:
+		return part01.Run(ctx, inputPath)
+	default:
+		fmt.Fprint(os.Stderr, "Unimplemented part %d", part)
+		os.Exit(1)
+	}
+
+	return nil
+}

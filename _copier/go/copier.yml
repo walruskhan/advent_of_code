@@ -1,0 +1,32 @@
+_min_copier_version: "9"
+
+# Use [[ ]] for Jinja, so that {{ }} in the justfile stays as it is.
+_envops:
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  block_start_string: "[%"
+  block_end_string: "%]"
+  comment_start_string: "[#"
+  comment_end_string: "#]"
+
+# Copier checks symlinks before it applies _exclude. Keep symlinks, so that
+# the devbox symlinks in .devbox do not stop the copy.
+_preserve_symlinks: true
+
+# Do not copy these files into a new project.
+_exclude:
+  - copier.yml
+  - .devbox
+  - inputs/*-full.txt
+  - devbox.lock
+  - COPIER-README.md
+  
+year:
+  type: int
+  help: puzzle year
+  default: 2026
+
+day:
+  type: str
+  help: Puzzle day (two digits with leading zero)
+  default: "01"

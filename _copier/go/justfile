@@ -1,0 +1,17 @@
+default:
+    @just --list
+
+run *args:
+    devbox run -- go run ./cmd/aoc {{args}}
+
+test *args:
+    devbox run -- go test {{args}}
+
+test01:
+    @just test ./part01
+
+min01:
+    @just run -p 1 -f inputs/part01-example.txt 
+
+full01:
+    @just run -p 1 -f inputs/part01-full.txt 
