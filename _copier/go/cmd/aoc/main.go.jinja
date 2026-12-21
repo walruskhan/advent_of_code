@@ -51,7 +51,7 @@ func run(part int, inputPath string) error {
 	case 1:
 		return part01.Run(ctx, f)
 	default:
-		fmt.Fprint(os.Stderr, "Unimplemented part %d", part)
+		fmt.Fprintf(os.Stderr, "Unimplemented part %d", part)
 		os.Exit(1)
 	}
 
