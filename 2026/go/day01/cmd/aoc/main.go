@@ -10,6 +10,7 @@ import (
 	"syscall"
 
 	"github.com/walruskhan/advent_of_code/2026/day01/part01"
+	"github.com/walruskhan/advent_of_code/2026/day01/part02"
 )
 
 func main() {
@@ -50,6 +51,8 @@ func run(part int, inputPath string) error {
 	switch part {
 	case 1:
 		return part01.Run(ctx, f)
+	case 2:
+		return part02.Run(ctx, f)
 	default:
 		fmt.Fprintf(os.Stderr, "Unimplemented part %d", part)
 		os.Exit(1)

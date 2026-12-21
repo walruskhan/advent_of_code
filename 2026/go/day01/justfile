@@ -15,3 +15,12 @@ min01:
 
 full01:
     @just run -p 1 -f inputs/part01-full.txt 
+
+test02:
+    @just test ./part02
+
+min02:
+    @just run -p 2 -f inputs/part01-example.txt 
+
+full02:
+    @just run -p 2 -f inputs/part01-full.txt 
